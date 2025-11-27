@@ -27,20 +27,23 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // En páginas que no son home, siempre mostrar con fondo blanco
+  const shouldShowWhiteBg = !isHomePage || isScrolled;
+
   return (
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 smooth-transition",
-        isScrolled
+        shouldShowWhiteBg
           ? "bg-white/95 backdrop-blur-md shadow-md"
           : "bg-transparent"
       )}
     >
-      {/* Top Bar - Información de contacto */}
+      {/* Top Bar - Información de contacto - Solo visible en home */}
       <div
         className={cn(
           "bg-eminsa-primary text-white text-sm smooth-transition",
-          isScrolled ? "h-0 opacity-0 overflow-hidden" : "h-auto py-2"
+          !isHomePage || isScrolled ? "h-0 opacity-0 overflow-hidden" : "h-auto py-2"
         )}
       >
         <div className="container mx-auto px-4 flex justify-between items-center">
@@ -84,14 +87,14 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <Navigation className="hidden lg:flex" isScrolled={isScrolled} />
+          <Navigation className="hidden lg:flex" isScrolled={shouldShowWhiteBg} />
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className={cn(
               "lg:hidden p-2 rounded-lg",
-              isScrolled
+              shouldShowWhiteBg
                 ? "text-eminsa-primary hover:bg-gray-100"
                 : "text-white hover:bg-white/10"
             )}

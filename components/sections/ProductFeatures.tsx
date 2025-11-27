@@ -3,10 +3,17 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { LucideIcon } from "lucide-react";
+import { Shield, Zap, Award, CheckCircle } from "lucide-react";
+
+const iconMap = {
+  Shield,
+  Zap,
+  Award,
+  CheckCircle,
+};
 
 interface Feature {
-  icon: LucideIcon;
+  iconName: string;
   title: string;
   description: string;
 }
@@ -36,27 +43,31 @@ export default function ProductFeatures({ features }: ProductFeaturesProps) {
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: index * 0.1 }}
-              className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 shadow-md hover:shadow-xl smooth-transition group border border-gray-100"
-            >
-              <div className="bg-gradient-to-br from-eminsa-primary to-eminsa-accent w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 smooth-transition">
-                <feature.icon className="w-8 h-8 text-white" />
-              </div>
+          {features.map((feature, index) => {
+            const Icon = iconMap[feature.iconName as keyof typeof iconMap] || Shield;
 
-              <h3 className="text-xl font-bold text-eminsa-dark mb-3">
-                {feature.title}
-              </h3>
+            return (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: index * 0.1 }}
+                className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 shadow-md hover:shadow-xl smooth-transition group border border-gray-100"
+              >
+                <div className="bg-gradient-to-br from-eminsa-primary to-eminsa-accent w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 smooth-transition">
+                  <Icon className="w-8 h-8 text-white" />
+                </div>
 
-              <p className="text-gray-600 leading-relaxed">
-                {feature.description}
-              </p>
-            </motion.div>
-          ))}
+                <h3 className="text-xl font-bold text-eminsa-dark mb-3">
+                  {feature.title}
+                </h3>
+
+                <p className="text-gray-600 leading-relaxed">
+                  {feature.description}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

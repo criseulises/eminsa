@@ -1,18 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import ProductHero from "@/components/sections/ProductHero";
 import ProductSpecs from "@/components/sections/ProductSpecs";
 import ProductFeatures from "@/components/sections/ProductFeatures";
 import ProductCTA from "@/components/sections/ProductCTA";
-import {
-  Shield,
-  Zap,
-  Award,
-  CheckCircle,
-  Download,
-  PhoneCall,
-} from "lucide-react";
+import { Download } from "lucide-react";
 
 const productData = {
   title: "Transformador Monofásico Tipo Poste",
@@ -52,23 +44,23 @@ const productData = {
   ],
   features: [
     {
-      icon: Shield,
+      iconName: "Shield",
       title: "Alta Confiabilidad",
       description:
         "Diseño robusto con protección contra sobretensiones y cortocircuitos",
     },
     {
-      icon: Zap,
+      iconName: "Zap",
       title: "Eficiencia Energética",
       description: "Cumple con estándares DOE 2016 para máxima eficiencia",
     },
     {
-      icon: Award,
+      iconName: "Award",
       title: "Calidad Certificada",
       description: "Certificaciones CIDET y UL garantizan máxima calidad",
     },
     {
-      icon: CheckCircle,
+      iconName: "CheckCircle",
       title: "Diseño Compacto",
       description: "Optimizado para instalación en espacios reducidos",
     },

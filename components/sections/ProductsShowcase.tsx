@@ -13,18 +13,21 @@ const products = [
     category: "MTN",
     features: ["Monofásicos", "Trifásicos", "Autoprotegidos"],
     icon: Zap,
+    link: "/mtn/productos/transformador-monofasico-tipo-poste",
   },
   {
     title: "Transformadores Pad Mounted",
     category: "MTN",
     features: ["Alta eficiencia", "Norma ANSI", "DOE-2016"],
     icon: Shield,
+    link: "/mtn/productos",
   },
   {
     title: "Transformadores de Subestación",
     category: "MTN/EIC",
     features: ["Alta potencia", "Personalizado", "ISO 9001:2015"],
     icon: Gauge,
+    link: "/mtn/productos",
   },
 ];
 
@@ -79,7 +82,7 @@ export default function ProductsShowcase() {
               </ul>
 
               <Link
-                href="/mtn/productos"
+                href={product.link}
                 className="inline-flex items-center gap-2 text-eminsa-primary font-semibold group-hover:gap-4 smooth-transition"
               >
                 Ver detalles
